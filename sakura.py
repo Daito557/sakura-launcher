@@ -23,7 +23,7 @@ except ImportError:
     pass
 
 
-APP_VERSION = "2.2.0"
+APP_VERSION = "2.2.1"
 
 # ── PyInstaller-safe base dir ─────────────────────────────────────────────────
 if getattr(sys, "frozen", False):

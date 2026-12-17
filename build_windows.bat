@@ -10,6 +10,8 @@ pyinstaller --noconfirm --onefile --windowed --noupx ^
     --name "SakuraLauncher" ^
     --icon "icon.ico" ^
     --add-data "icon.png;." ^
+    --add-data "background.jpg;." ^
+    --add-data "sakura_trophy.jar;." ^
     --distpath "dist\windows" ^
     sakura.py
 

@@ -17,6 +17,8 @@ jobs:
           - os: ubuntu-latest
             name: linux
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -133,24 +135,13 @@ jobs:
             SakuraLauncher-LowPC-${{ matrix.name }}.zip
             SakuraLauncher-linux.deb
 
-  release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Télécharger tous les builds
-        uses: actions/download-artifact@v4
-        with:
-          pattern: SakuraLauncher-*
-          path: release-files
-          merge-multiple: true
-
-      - name: Publier la Release GitHub
+      # Chaque système publie ses fichiers dans la release dès qu'il a fini :
+      # Windows et Linux n'attendent plus que la machine macOS soit disponible.
+      - name: Publier dans la Release GitHub
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release-files/*.zip
-            release-files/*.deb
+            SakuraLauncher-*.zip
+            SakuraLauncher-linux.deb
           generate_release_notes: true

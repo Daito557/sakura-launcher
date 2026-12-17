@@ -6,8 +6,24 @@ import datetime, traceback, urllib.request, urllib.parse, os, socket, time
 from pathlib import Path
 import minecraft_launcher_lib
 
+# Certificats HTTPS : ceux de Windows + la liste certifi à jour. Sans ça, un PC à qui il manque un certificat racine
+# (ex. ISRG Root X2, utilisé par NeoForge depuis le 16/12/2026) affiche « Erreur réseau ».
+import ssl
+try:
+    import certifi
+    def _contexte_https(*a, **k):
+        c = ssl.create_default_context()
+        try:
+            c.load_verify_locations(certifi.where())
+        except Exception:
+            pass
+        return c
+    ssl._create_default_https_context = _contexte_https
+except ImportError:
+    pass
 
-APP_VERSION = "2.1.0"
+
+APP_VERSION = "2.2.0"
 
 # ── PyInstaller-safe base dir ─────────────────────────────────────────────────
 if getattr(sys, "frozen", False):
